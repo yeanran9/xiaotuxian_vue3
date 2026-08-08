@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import router from "@/router"
+</script>
 
 <template>
   <h1>You did it!</h1>

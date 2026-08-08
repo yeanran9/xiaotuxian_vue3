@@ -1,5 +1,7 @@
 {
+  // 做的是联想提示，vite.config.js才是做路径转化的
   "compilerOptions": {
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
