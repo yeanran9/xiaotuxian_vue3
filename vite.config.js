@@ -26,7 +26,7 @@ export default defineConfig({
       ],
     }),
   ],
-  // 配置 Vite 开发代理
+  // axios,配置 Vite 开发代理
   server: {
     proxy: {
       // 凡是以 /api 开头的请求，都会走这个代理
