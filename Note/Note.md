@@ -14,3 +14,6 @@
  - Axios 是一个基于 promise 网络请求库
  - 安装axios —> 创建axios实例 —> 
  - axios实例包含基地地址(数据来源)、超时时间、请求拦截器、响应拦截器
+
+ 6、Error Lens插件：错误预警插件
+ 

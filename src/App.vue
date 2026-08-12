@@ -3,6 +3,13 @@
 <template>
   <!-- 一级路由出口组件 -->
   <RouterView></RouterView>
+  <div class="text">
+    text-css
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped lang="scss">
+.text {
+  color: $priceColor;
+}
+</style>

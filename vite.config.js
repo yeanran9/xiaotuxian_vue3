@@ -47,7 +47,9 @@ export default defineConfig({
       scss: {
         // 2、自动导入定制化样式文件进行样式覆盖
         // 这行很关键：让每个 Vue 组件在编译时都能引入你的变量覆盖
-        additionalData: `@use "@/styles/element/index.scss" as *;`,
+        additionalData: 
+          `@use "@/styles/element/index.scss" as *;
+          @use "@/styles/var.scss" as *;`
       },
     },
   },
