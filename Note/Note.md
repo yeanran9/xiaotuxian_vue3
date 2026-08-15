@@ -16,4 +16,6 @@
  - axios实例包含基地地址(数据来源)、超时时间、请求拦截器、响应拦截器
 
  6、Error Lens插件：错误预警插件
+
+ 7、<template>跟div类似，div是在DOM树上的一个DOM节点，而template则在最终的页面上会消失，只做逻辑分组
  
