@@ -1,5 +1,15 @@
 <script setup>
+import { getCategoryAPI } from '@/apis/layout';
+import { ref,onMounted } from "vue";
 
+const categoryList = ref([]);
+const getCategory = async () => {
+    const res = await getCategoryAPI();
+    console.log(res);
+    categoryList.value = res.data.result;
+}
+
+onMounted(() => getCategory())
 </script>
 
 <template>
@@ -11,17 +21,8 @@
                 </a>
             </h1>
             <ul class="app-header-nav">
-                <li class="home">
-                    <RouterLink to="/">首页</RouterLink>
-                </li>
-                <li>
-                    <RouterLink to="/">居家</RouterLink>
-                </li>
-                <li>
-                    <RouterLink to="/">美食</RouterLink>
-                </li>
-                <li>
-                    <RouterLink to="/">服饰</RouterLink>
+                <li class="home" v-for="item in categoryList" :key="item.id">
+                    <RouterLink to="/">{{ item.name }}</RouterLink>
                 </li>
             </ul>
             <div class="search">
@@ -47,7 +48,7 @@
 
         a {
             display: block;
-            height: 150px;
+            height: 132px;
             width: 100%;
             text-indent: -9999px;
             background: url('@/assets/images/logo.png') no-repeat center 18px / contain;

@@ -18,4 +18,12 @@
  6、Error Lens插件：错误预警插件
 
  7、<template>跟div类似，div是在DOM树上的一个DOM节点，而template则在最终的页面上会消失，只做逻辑分组
+
+ 8、使用axios
+  - 步骤
+    - 创建axios实例，看https://www.axios-http.cn/docs/req_config
+    - 创建专门用于获取baseURL+xxx/xxx/xxx,如/home/category/head的数据的接口函数
+    - 调用该接口函数
+  - 注意：
+    - 可在文档用例里面查看如何接收数据
  
