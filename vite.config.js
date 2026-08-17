@@ -31,7 +31,7 @@ export default defineConfig({
     proxy: {
       // 凡是以 /api 开头的请求，都会走这个代理
       '/api': {
-        target: 'http://pcapi-xiaotuxian-front-devtest.itheima.net',
+        target: 'https://pcapi-xiaotuxian-front-devtest.itheima.net',
         changeOrigin: true,  // 必须开启，解决跨域
         rewrite: (path) => path.replace(/^\/api/, '') // 把 /api 前缀去掉
       }

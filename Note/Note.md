@@ -28,3 +28,6 @@
     - 可在文档用例里面查看如何接收数据
 
  9、VueUse 是基于 组合式 API 的实用函数集合。
+
+ 10、如图可示，明明我只请求了一次数据（在src->views->Layout->index.vue），结果显示两次请求![alt text](image.png)
+  - 因为老师的线上后端接口更新了路由规则，在/home/category/head后面加个"/"
