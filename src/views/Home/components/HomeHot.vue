@@ -18,7 +18,7 @@ onMounted(() => getHotList())
         <ul class="goods-list">
             <li v-for="item in hotList" :key="item.id">
                 <RouterLink to="/">
-                    <img :src="item.picture" alt="好物推荐">
+                    <img v-img-lazy="item.picture" alt="好物推荐">
                     <p class="name">{{ item.name }}</p>
                     <p class="desc">{{ item.alt }}</p>
                 </RouterLink>

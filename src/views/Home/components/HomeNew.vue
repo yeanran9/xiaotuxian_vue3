@@ -17,7 +17,8 @@ onMounted(() => getNewList())
         <template #main>
             <ul class="goods-list">
                 <li v-for="item in newList" :key="item.id">
-                    <RouterLink :to="`/detail/${item.id}`">
+                    <!-- <RouterLink :to="`/detail/${item.id}`"> -->
+                    <RouterLink to="/">
                         <img :src="item.picture" alt="新鲜好物">
                         <p class="name">{{ item.name }}</p>
                         <p class="price">&yen;{{ item.price }}</p>
