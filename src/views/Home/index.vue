@@ -16,7 +16,7 @@ import HomePanel from './components/HomePanel.vue'
   <HomeHot />
   <homeProduct />
   <!-- 测试面板组件 -->
-  <HomePanel title="新鲜好物" sub-title="新鲜好物 好多商品">
+  <!-- <HomePanel title="新鲜好物" sub-title="新鲜好物 好多商品">
     <div>
       我是新鲜好物的插槽内容
     </div>
@@ -25,7 +25,7 @@ import HomePanel from './components/HomePanel.vue'
     <div>
       我是人气插槽的插槽内容
     </div>
-  </HomePanel>
+  </HomePanel> -->
 </template>
 
 <style scoped>
