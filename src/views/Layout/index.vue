@@ -15,7 +15,7 @@ import { useCategoryStore } from "@/stores/category.js"
 import { onMounted } from "vue";
 
 const categoryStore = useCategoryStore();
-
+// 实现从2次请求到1次
 onMounted(() => categoryStore.getCategory());
 </script>
 

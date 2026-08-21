@@ -48,3 +48,8 @@
 
  13、面包屑导航
   - element—Plus中的el-breadcrumb
+
+ 14、 const { distributionSite = '1' } = params
+  - 从 params 对象中取出 distributionSite 属性，赋值给常量 distributionSite。如果 params 中没有该属性，或者该属性的值为 undefined，则使用默认值 '1'。
+
+ 15、
