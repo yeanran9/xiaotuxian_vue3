@@ -52,4 +52,4 @@
  14、 const { distributionSite = '1' } = params
   - 从 params 对象中取出 distributionSite 属性，赋值给常量 distributionSite。如果 params 中没有该属性，或者该属性的值为 undefined，则使用默认值 '1'。
 
- 15、
+ 15、active-class="激活样式":选中RouterLink标签后可更新为激活状态样式
