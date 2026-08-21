@@ -45,3 +45,6 @@
     - undated(更新后):元素因为数据变化重新渲染完成后
     - beforeUnmounted(卸载前):元素马上就要被 Vue 从页面上移除了，但还没移
     - unmounted(卸载后):元素彻底从页面上被移除了
+
+ 13、面包屑导航
+  - element—Plus中的el-breadcrumb
