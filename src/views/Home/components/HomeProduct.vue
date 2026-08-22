@@ -28,7 +28,7 @@ onMounted(() => getGoods())
                     </RouterLink>
                     <ul class="goods-list">
                         <li v-for="good in value.goods" :key="good.id">
-                            <GoodsItem :good="good"></GoodsItem>
+                            <GoodsItem :goods="good"></GoodsItem>
                         </li>
                     </ul>
                 </div>
