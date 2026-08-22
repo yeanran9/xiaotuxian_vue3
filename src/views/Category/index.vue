@@ -1,7 +1,7 @@
 <script setup>
 import { getCategoryDetailsAPI } from '@/apis/category';
 import { getBannerAPI } from '@/apis/home';
-import { useRoute } from 'vue-router';
+import { useRoute,onBeforeRouteUpdate } from 'vue-router';
 import { onMounted, ref } from 'vue';
 import GoodsItem from '../Home/components/GoodsItem.vue';
 
@@ -13,6 +13,10 @@ const getCategoryDetails = async (id) => {
     // console.log(res)
     categoryDetails.value = res.data.result
 }
+
+onBeforeRouteUpdate((to) => {
+    getCategoryDetails(to.params.id)
+})
 // 轮播图
 const bannerList = ref([]);
 const getBanner = async () => {

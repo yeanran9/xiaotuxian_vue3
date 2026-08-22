@@ -2,7 +2,9 @@
   <LayoutFixed></LayoutFixed>
    <LayoutNav />
   <LayoutHeader />
-  <RouterView :key="$route.fullPath"/>
+  <!-- 解决路由缓存问题：第一种解决办法 -->
+  <!-- <RouterView :key="$route.fullPath"/> -->
+  <RouterView/>
   <LayoutFooter />
 </template>
 

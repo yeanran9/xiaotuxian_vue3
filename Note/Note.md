@@ -53,3 +53,11 @@
   - 从 params 对象中取出 distributionSite 属性，赋值给常量 distributionSite。如果 params 中没有该属性，或者该属性的值为 undefined，则使用默认值 '1'。
 
  15、active-class="激活样式":选中RouterLink标签后可更新为激活状态样式
+
+ 16、路由缓存问题之一：路由只有参数变化时，会复用组件实例
+  - 解决方法一：在RouterView上加 :key="$route.fullpath"
+    - 原理：给 router-view 一个唯一的 key。一旦 URL 变了，key 就变了，Vue 会认为这是两个完全不同的组件。
+  - 解决方法二：路由守卫：beforeRouteUpdate 或 onBeforeRouteUpdate
+    - 前一个是选项式api(vue2/3)， 后一个是组合式api(vue3)
+  - 总结：在意性能问题，选择onBeforeUpdate, 精细化控制 不在意性能问题，选择key，简单粗暴
+
