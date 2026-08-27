@@ -13,3 +13,12 @@ export const getCategoryDetailsAPI = (id) => {
         }
     })
 }
+
+export const getCategoryFilterAPI = (id) => {
+    return httpInstance({
+        url:'/category/sub/filter',
+        params: {
+            id
+        }
+    })
+}
