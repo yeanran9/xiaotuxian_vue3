@@ -1,7 +1,8 @@
 <script setup>
-import { getCategoryFilterAPI } from '@/apis/category';
+import { getCategoryFilterAPI, getSubCategoryAPI } from '@/apis/category';
 import { ref,onMounted } from "vue"
 import { useRoute } from 'vue-router';
+import GoodsItem from '@/views/Home/components/GoodsItem.vue';
 // 获取面包屑导航数据
 const route = useRoute();
 const filterData = ref({})
@@ -12,6 +13,22 @@ const getFilterData = async (id) => {
 }
 
 onMounted(() => getFilterData(route.params.id))
+
+// 获取基础列表数据渲染
+const goodList = ref([])
+const reqData = ref({
+    categoryId: route.params.id,
+    page: 1,
+    pageSize: 20,
+    sortField: 'publishTime'
+})
+const getGoodList = async (data = {}) => {
+    const res = await getSubCategoryAPI(data)
+    // console.log(res)
+    goodList.value = res.data.result.items;
+}
+
+onMounted(() => getGoodList(reqData.value))
 </script>
 
 <template>
@@ -30,7 +47,7 @@ onMounted(() => getFilterData(route.params.id))
                 <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
             </el-tabs>
             <div class="body">
-                商品列表
+                <GoodsItem v-for="good in goodList" :key="good.id" :goods="good"></GoodsItem>
             </div>
         </div>
     </div>
