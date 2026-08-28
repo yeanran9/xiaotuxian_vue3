@@ -29,6 +29,25 @@ const getGoodList = async (data = {}) => {
 }
 
 onMounted(() => getGoodList(reqData.value))
+
+// tab切换回调
+function tabChange(){
+    reqData.value.page = 1;
+    getGoodList(reqData.value)
+}
+
+// 无限滚动加载实现
+const disabled = ref(false);
+const load = async () => {
+    reqData.value.page++
+    const res = await getSubCategoryAPI(reqData.value)
+    goodList.value = [...goodList.value,...res.data.result.items]
+    // 加载完毕，停止监听
+    if(res.data.result.items.lenght === 0){
+        disabled.value = true;
+    }
+}
+
 </script>
 
 <template>
@@ -41,12 +60,12 @@ onMounted(() => getGoodList(reqData.value))
             </el-breadcrumb>
         </div>
         <div class="sub-container">
-            <el-tabs>
+            <el-tabs v-model="reqData.sortField" @tab-change="tabChange">
                 <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
                 <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
                 <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
             </el-tabs>
-            <div class="body">
+            <div class="body" v-infinite-scroll="load" :infinte-scroll-disabled="disabled">
                 <GoodsItem v-for="good in goodList" :key="good.id" :goods="good"></GoodsItem>
             </div>
         </div>

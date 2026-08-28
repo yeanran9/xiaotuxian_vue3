@@ -47,7 +47,8 @@
     - unmounted(卸载后):元素彻底从页面上被移除了
 
  13、面包屑导航
-  - element—Plus中的el-breadcrumb
+  - element—Plus中的el-breadcrumb 
+  - 可在 `src\views\Category\index.vue` 查看
 
  14、 const { distributionSite = '1' } = params
   - 从 params 对象中取出 distributionSite 属性，赋值给常量 distributionSite。如果 params 中没有该属性，或者该属性的值为 undefined，则使用默认值 '1'。
@@ -60,6 +61,7 @@
   - 解决方法二：路由守卫：beforeRouteUpdate 或 onBeforeRouteUpdate
     - 前一个是选项式api(vue2/3)， 后一个是组合式api(vue3)
   - 总结：在意性能问题，选择onBeforeUpdate, 精细化控制 不在意性能问题，选择key，简单粗暴
+  - 可在 `src\views\Category\composables\useCategory.js` 查看
 
  17、基于逻辑函数拆分业务是指把同一个组件中独立的业务代码通过函数做封装处理
   - 好处：提升代码可维护性
@@ -70,4 +72,15 @@
    - 把独立的业务逻辑封装到各个函数内部
    - 函数内部把组件中需要用到的数据或者方法return出去
    - 在组件中调用函数把数据或者方法组合回来使用
+ 
+ 18、element-Plus中el-tabs 
+  - 其中el-tabs是容器，负责管理整体的标签栏；el-tab-pane 是容器内的每一个具体标签页，负责展示各自的内容
+  - 解读：https://chat.deepseek.com/share/zkfm8icanbgct7q0rp
+  - 例子：src\views\subCategory\index.vue
+
+ 19、v-infinite-scroll="load"
+  - v-infinite-scroll 是 Element Plus 提供的一个内置指令，用于在滚动容器到达底部时，自动触发加载更多数据，从而实现无限滚动效果
+  - 实现 `src\views\subCategory\index.vue`
+  - 注意该指令已过时，最新用el-scrollbar
+   - 可看 https://chat.deepseek.com/share/yua0dk9us2kfq4mq76
 
