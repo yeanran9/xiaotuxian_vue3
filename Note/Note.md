@@ -83,4 +83,5 @@
   - 实现 `src\views\subCategory\index.vue`
   - 注意该指令已过时，最新用el-scrollbar
    - 可看 https://chat.deepseek.com/share/yua0dk9us2kfq4mq76
+   - el-scrollbar不好用，它内部会出现滚动条结果与外面滚动条冲突，很难触发
 
