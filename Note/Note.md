@@ -85,3 +85,8 @@
    - 可看 https://chat.deepseek.com/share/yua0dk9us2kfq4mq76
    - el-scrollbar不好用，它内部会出现滚动条结果与外面滚动条冲突，很难触发
 
+  20、scrollBehavior 路由跳转后滚动行为定制
+   - 实现-> `src\router\index.js`
+  
+  21、
+
