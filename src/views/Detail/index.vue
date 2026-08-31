@@ -120,9 +120,9 @@ onMounted(() => getDetail(route.params.id))
                         <!-- 24热榜+专题推荐 -->
                         <div class="goods-aside">
                             <!-- 24小时 -->
-                            <detail-hot></detail-hot>
+                            <DetailHot :hotType="1"></DetailHot>
                             <!-- 周 -->
-                            <detail-hot></detail-hot>
+                            <DetailHot :hotType="2"></DetailHot>
                         </div>
                     </div>
                 </div>

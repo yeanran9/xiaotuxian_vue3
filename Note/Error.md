@@ -5,3 +5,8 @@
  - 解决办法：
    - 1、可选链语法（?）  
    - 2、v-if手动控制渲染时机 保证只有数据存在才渲染
+
+2、 ReferenceError: hotType is not defined
+  - 如图![alt text](image-3.png)
+  - 解析：未传参给defineProps
+    - src\views\Detail\components\DetailHot.vue

@@ -1,14 +1,23 @@
 <script setup>
-import { ref,onMounted } from "vue";
+import { ref,onMounted,computed } from "vue";
 import { useRoute } from 'vue-router';
 import { getHotGoodsAPI } from "@/apis/detail";
+
+const props = defineProps({
+    hotType: {
+        type: Number,  // 1代表24小时热销榜 2代表周热销榜 3代表总热销榜 可以使用
+    }
+})
+
+const selectType = {1: "24小时热榜",2: "周热榜"}
+const title = computed(() => selectType[props.hotType])
 // 排行榜数据
 const hotList = ref([])
 const route = useRoute();
 const getHotList = async (id) => {
     const res = await getHotGoodsAPI({
         id,
-        type: 1
+        type: props.hotType
     })
     hotList.value = res.data.result;
 }
@@ -18,7 +27,7 @@ onMounted(() => getHotList(route.params.id))
 
 <template>
     <div class="goods-hot">
-        <h3>24小时热榜</h3>
+        <h3>{{ title }}</h3>
         <!-- 商品区块 -->
         <RouterLink :to="`/detail/${item.id}`" class="goods-item" v-for="item in hotList" :key="item.id">
             <img :src="item.picture" alt="" />
