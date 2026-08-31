@@ -88,5 +88,6 @@
   20、scrollBehavior 路由跳转后滚动行为定制
    - 实现-> `src\router\index.js`
   
-  21、
+  21、father.vue页面挂载一个son.vue，son不是子路由
+    - 无论在 father.vue 还是 son.vue 中调用 const route = useRoute()，拿到的都是当前浏览器 URL 所匹配到的同一个路由状态对象。
 

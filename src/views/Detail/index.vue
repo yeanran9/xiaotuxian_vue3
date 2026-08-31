@@ -2,6 +2,7 @@
 import { getDetailAPI } from '@/apis/detail';
 import { useRoute } from 'vue-router';
 import { ref,onMounted } from "vue";
+import DetailHot from './components/DetailHot.vue';
 
 const route = useRoute();
 const goods = ref({});
@@ -12,6 +13,7 @@ const getDetail = async (id) => {
 }
 
 onMounted(() => getDetail(route.params.id))
+
 </script>
 
 <template>
@@ -117,6 +119,10 @@ onMounted(() => getDetail(route.params.id))
                         </div>
                         <!-- 24热榜+专题推荐 -->
                         <div class="goods-aside">
+                            <!-- 24小时 -->
+                            <detail-hot></detail-hot>
+                            <!-- 周 -->
+                            <detail-hot></detail-hot>
                         </div>
                     </div>
                 </div>
