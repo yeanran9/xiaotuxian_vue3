@@ -91,3 +91,7 @@
   21、father.vue页面挂载一个son.vue，son不是子路由
     - 无论在 father.vue 还是 son.vue 中调用 const route = useRoute()，拿到的都是当前浏览器 URL 所匹配到的同一个路由状态对象。
 
+  22、useMouseInElement
+    - 是 VueUse 库中一个非常实用的组合式函数，用于实时、响应式地追踪鼠标相对于特定 DOM 元素的位置和状态
+    - 
+

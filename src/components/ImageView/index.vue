@@ -20,6 +20,7 @@ const target = ref();
 const {elementX,elementY,isOutside} = useMouseInElement(target);
 // 滑块在元素内的坐标
 const x = computed(() => {
+    if(isOutside.value) return
     if(!isOutside.value){
         if(elementX.value >= 100 && elementX.value <= 300){
             return elementX.value - 100;
@@ -29,6 +30,7 @@ const x = computed(() => {
     }
 })
 const y = computed(() => {
+    if(isOutside.value) return
     if(!isOutside.value){
         if(elementY.value >= 100 && elementY.value <= 300){
             return elementY.value - 100
@@ -36,6 +38,13 @@ const y = computed(() => {
         if(elementY.value > 300){ return 200 };
         if(elementY.value < 100){ return 0 };
     }
+})
+// 控制大图的显示
+const X = computed(() => {
+    return -x.value * 2
+})
+const Y = computed(() => {
+    return -y.value * 2
 })
 </script>
 
@@ -45,7 +54,7 @@ const y = computed(() => {
         <div class="middle" ref="target">
             <img :src="imageList[curIndex]" alt="">
             <!-- 蒙层小滑块 -->
-            <div class="layer" :style="{ left: `${x}px`, top: `${y}px` }"></div>
+            <div class="layer" :style="{ left: `${x}px`, top: `${y}px` }" v-show="!isOutside"></div>
         </div>
         <!-- 小图列表 -->
         <ul class="small">
@@ -56,11 +65,11 @@ const y = computed(() => {
         <!-- 放大镜大图 -->
         <div class="large" :style="[
             {
-                backgroundImage: `url(${imageList[0]})`,
-                backgroundPositionX: `0px`,
-                backgroundPositionY: `0px`,
+                backgroundImage: `url(${imageList[curIndex]})`,
+                backgroundPositionX: `${X}px`,
+                backgroundPositionY: `${Y}px`,
             },
-        ]" v-show="false">
+        ]" v-show="!isOutside">
         </div>
     </div>
 </template>
