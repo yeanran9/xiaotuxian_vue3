@@ -1,5 +1,6 @@
 <script setup>
 import { getDetailAPI } from '@/apis/detail';
+import ImageView from "@/components/ImageView/index.vue";
 import { useRoute } from 'vue-router';
 import { ref,onMounted } from "vue";
 import DetailHot from './components/DetailHot.vue';
@@ -39,7 +40,7 @@ onMounted(() => getDetail(route.params.id))
                         <!-- 商品基本信息 -->
                         <div class="media">
                             <!-- 图片预览区 -->
-
+                            <ImageView></ImageView>
                             <!-- 统计数量 -->
                             <ul class="goods-sales">
                                 <li>
