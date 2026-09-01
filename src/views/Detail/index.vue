@@ -1,8 +1,6 @@
 <script setup>
 import { getDetailAPI } from '@/apis/detail';
 import DetailHot from './components/DetailHot.vue';
-import XtxSku from "@/components/XtxSku/index.vue"
-import ImageView from "@/components/ImageView/index.vue";
 import { useRoute } from 'vue-router';
 import { ref,onMounted } from "vue";
 
@@ -45,7 +43,7 @@ function skuChange(sku){
                         <!-- 商品基本信息 -->
                         <div class="media">
                             <!-- 图片预览区 -->
-                            <ImageView :imageList="goods.mainPictures"></ImageView>
+                            <XtxImageView :imageList="goods.mainPictures"></XtxImageView>
                             <!-- 统计数量 -->
                             <ul class="goods-sales">
                                 <li>
