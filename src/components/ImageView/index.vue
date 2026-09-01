@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from "vue";
+import { ref,computed } from "vue";
+import { useMouseInElement } from "@vueuse/core";
 // 图片列表
 const imageList = [
     "https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png",
@@ -12,6 +13,30 @@ const imageList = [
 // 实现鼠标移入交互
 const curIndex= ref(0);
 const enterhandeler = (i) => curIndex.value = i;
+
+//target: 以该元素作为范围
+const target = ref();
+// elementX:鼠标距离元素左侧边界的距离 elementY:鼠标距离元素上侧边界的距离 isOutside:是否在元素范围内
+const {elementX,elementY,isOutside} = useMouseInElement(target);
+// 滑块在元素内的坐标
+const x = computed(() => {
+    if(!isOutside.value){
+        if(elementX.value >= 100 && elementX.value <= 300){
+            return elementX.value - 100;
+        }
+        if(elementX.value > 300){ return 200 }
+        if(elementX.value < 100){ return 0 };
+    }
+})
+const y = computed(() => {
+    if(!isOutside.value){
+        if(elementY.value >= 100 && elementY.value <= 300){
+            return elementY.value - 100
+        }
+        if(elementY.value > 300){ return 200 };
+        if(elementY.value < 100){ return 0 };
+    }
+})
 </script>
 
 <template>
@@ -20,7 +45,7 @@ const enterhandeler = (i) => curIndex.value = i;
         <div class="middle" ref="target">
             <img :src="imageList[curIndex]" alt="">
             <!-- 蒙层小滑块 -->
-            <div class="layer" :style="{ left: `0px`, top: `0px` }"></div>
+            <div class="layer" :style="{ left: `${x}px`, top: `${y}px` }"></div>
         </div>
         <!-- 小图列表 -->
         <ul class="small">
