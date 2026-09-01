@@ -93,5 +93,13 @@
 
   22、useMouseInElement
     - 是 VueUse 库中一个非常实用的组合式函数，用于实时、响应式地追踪鼠标相对于特定 DOM 元素的位置和状态
-    - 
+    - 参数
+      - elementX: 元素内鼠标的x坐标 
+      - elementY: 元素内鼠标的y坐标
+      - isOutside: 鼠标是否在元素外
+
+  23、封装复杂交互组件的通用思路
+    - 如图 ![alt text](image-4.png)
+    - 参考: src\components\ImageView\index.vue
+    - 注：这种可被复用的组件叫封装，其他的叫实现
 

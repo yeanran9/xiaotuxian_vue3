@@ -40,7 +40,7 @@ onMounted(() => getDetail(route.params.id))
                         <!-- 商品基本信息 -->
                         <div class="media">
                             <!-- 图片预览区 -->
-                            <ImageView></ImageView>
+                            <ImageView :imageList="goods.mainPictures"></ImageView>
                             <!-- 统计数量 -->
                             <ul class="goods-sales">
                                 <li>
