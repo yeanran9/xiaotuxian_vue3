@@ -102,4 +102,7 @@
     - 如图 ![alt text](image-4.png)
     - 参考: src\components\ImageView\index.vue
     - 注：这种可被复用的组件叫封装，其他的叫实现
+  
+  24、在实际工作中，遇到别人写好的组件，熟悉一个三方组件，重点看什么？
+    - props和emit，props决定了当前组件接收什么数据，emit决定了会产出什么数据
 
