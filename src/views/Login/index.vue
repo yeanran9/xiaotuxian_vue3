@@ -1,9 +1,27 @@
 <script setup>
+import { ref } from "vue";
+// 绑定表单元素
+const form = ref();
+//表单数据对象
+const userInfo = ref({
+    account: '',
+    password: ''
+})
+// 数据对象对应的规则数据对象
+const rules = {
+    account: [
+        {required: true,message: '用户名不能为空',trigger: 'blur'}
+    ],
+    password: [
+        {required: true,message: '密码不能为空',trigger: 'blur'},
+        {max: 15,min: 6,message: '密码长度要求6-15位',trgger: 'blur'}
+    ]
+}
 </script>
 
 <template>
     <div>
-        <header>
+        <header class="login-header">
             <div class="container m-top-20">
                 <h1 class="logo">
                     <RouterLink to="/">小兔鲜</RouterLink>
@@ -23,12 +41,12 @@
                 </nav>
                 <div class="account-box">
                     <div class="form">
-                        <el-form label-position="right" label-width="60px" status-icon>
-                            <el-form-item label="账户">
-                                <el-input></el-input>
+                        <el-form ref="form" :model="userInfo" :rules="rules"  label-position="right" label-width="60px" status-icon>
+                            <el-form-item label="账户" prop="account">
+                                <el-input v-model="userInfo.account"></el-input>
                             </el-form-item>
-                            <el-form-item label="密码">
-                                <el-input></el-input>
+                            <el-form-item label="密码" prop="password">
+                                <el-input v-model="userInfo.password"></el-input>
                             </el-form-item>
                             <el-form-item label-width="22px">
                                 <el-checkbox size="large">

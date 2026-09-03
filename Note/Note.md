@@ -106,3 +106,12 @@
   24、在实际工作中，遇到别人写好的组件，熟悉一个三方组件，重点看什么？
     - props和emit，props决定了当前组件接收什么数据，emit决定了会产出什么数据
 
+  25、el-form 
+    - 是 Element Plus 中用于收集、校验和提交数据的核心组件
+    - 在el-from 用ref绑定表单元素，model绑定表单数据对象，rules绑定数据对象的规则数据对象
+    - 规则字段
+      - required：是否必填
+      - message: 错误提示
+      - min/max: 字符串或数组最小/最大长度
+      - trigger: 触发校验的事件，常用 'blur'（失去焦点）或 'change'（值改变）
+
