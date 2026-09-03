@@ -33,6 +33,15 @@ const rules = {
         }
     ]
 }
+
+const doLogin = () => {
+    form.value.validate((valid) => {
+        // valid: 所有表单通过校验才为true
+        if(valid){
+            // 登录
+        }
+    })
+}
 </script>
 
 <template>
@@ -69,7 +78,7 @@ const rules = {
                                     我已同意隐私条款和服务条款
                                 </el-checkbox>
                             </el-form-item>
-                            <el-button size="large" class="subBtn">点击登录</el-button>
+                            <el-button @click="doLogin" size="large" class="subBtn">点击登录</el-button>
                         </el-form>
                     </div>
                 </div>
