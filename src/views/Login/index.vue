@@ -5,7 +5,8 @@ const form = ref();
 //表单数据对象
 const userInfo = ref({
     account: '',
-    password: ''
+    password: '',
+    agree: true
 })
 // 数据对象对应的规则数据对象
 const rules = {
@@ -15,6 +16,21 @@ const rules = {
     password: [
         {required: true,message: '密码不能为空',trigger: 'blur'},
         {max: 15,min: 6,message: '密码长度要求6-15位',trgger: 'blur'}
+    ],
+    agree: [
+        // 自定义校验规则
+        {
+            validator: (rule,value,callback) => {
+                // rule:当前触发的这条校验规则对象
+                //value:当前输入数据
+                //校验处理函数，校验通过调用
+                if(value){
+                    callback()
+                }else{
+                    callback(new Error("请先勾选协议！"))
+                }
+            }
+        }
     ]
 }
 </script>
@@ -48,8 +64,8 @@ const rules = {
                             <el-form-item label="密码" prop="password">
                                 <el-input v-model="userInfo.password"></el-input>
                             </el-form-item>
-                            <el-form-item label-width="22px">
-                                <el-checkbox size="large">
+                            <el-form-item label-width="22px" prop="agree">
+                                <el-checkbox v-model="userInfo.agree" size="large">
                                     我已同意隐私条款和服务条款
                                 </el-checkbox>
                             </el-form-item>

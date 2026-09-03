@@ -114,4 +114,7 @@
       - message: 错误提示
       - min/max: 字符串或数组最小/最大长度
       - trigger: 触发校验的事件，常用 'blur'（失去焦点）或 'change'（值改变）
-
+      - validator(rule,val,callback): 自定义校验
+        - rule: 当前触发的这条校验规则对象
+        - val: 输入的数据
+        - 校验完成后的回调函数。必须调用。不调用则一直处于校验中状态
