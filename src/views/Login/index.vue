@@ -1,5 +1,9 @@
 <script setup>
+import { getLoginAPI } from "@/apis/user";
 import { ref } from "vue";
+import 'element-plus/theme-chalk/el-message.css'
+import { ElMessage } from "element-plus";
+import router from "@/router";
 // 绑定表单元素
 const form = ref();
 //表单数据对象
@@ -35,10 +39,13 @@ const rules = {
 }
 
 const doLogin = () => {
-    form.value.validate((valid) => {
+    form.value.validate(async (valid) => {
         // valid: 所有表单通过校验才为true
         if(valid){
-            // 登录
+            // 登录总验证
+            const res = await getLoginAPI(userInfo.value);
+            ElMessage({type: 'success',message: "登录成功！"})
+            router.replace({path:'/'})
         }
     })
 }

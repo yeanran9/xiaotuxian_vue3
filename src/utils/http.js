@@ -1,4 +1,6 @@
 import axios from "axios";
+import 'element-plus/theme-chalk/el-message.css'
+import { ElMessage } from "element-plus";
 
 // 创建axios实例
 const httpInstance = axios.create({
@@ -23,6 +25,11 @@ httpInstance.interceptors.response.use(function (response) {
   }, function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
+    //y: 统一错误提示
+    ElMessage({
+      type: "warning",
+      message: error.response.data.message
+    })
     return Promise.reject(error);
   });
 

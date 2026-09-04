@@ -11,3 +11,16 @@
   - 如图![alt text](image-3.png)
   - 解析：未传参给defineProps
     - src\views\Detail\components\DetailHot.vue
+
+3、Uncaught (in promise) AxiosError: Request failed with status code 500
+  - 如图 ![alt text](image-5.png)
+  - 解析：未捕获的（在 promise 中）AxiosError：请求失败，状态码为 500
+  - 在提交数据过程中没.value
+  - src\views\Login\index.vue
+
+4、引入了element-Plus的ElMessage,结果不知哪里出错没有显示
+  - 解决办法：在按需引入模式下ElMessage的样式要自己引入
+  - src\views\Login\index.vue
+
+
+5、无
