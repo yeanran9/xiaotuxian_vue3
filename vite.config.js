@@ -16,7 +16,9 @@ export default defineConfig({
     vueDevTools(),
     // element自动按需引入
     AutoImport({
-      resolvers: [ElementPlusResolver()],
+      resolvers: [ElementPlusResolver({
+        importStyle: 'css'
+      })]
     }),
     Components({
       resolvers: [

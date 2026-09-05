@@ -1,15 +1,15 @@
 <script setup>
-import { getLoginAPI } from "@/apis/user";
 import { ref } from "vue";
-import 'element-plus/theme-chalk/el-message.css'
-import { ElMessage } from "element-plus";
+// import 'element-plus/theme-chalk/el-message.css'
 import router from "@/router";
+import { useUserStore } from "@/stores/user"
+
 // 绑定表单元素
 const form = ref();
 //表单数据对象
-const userInfo = ref({
-    account: '',
-    password: '',
+const user = ref({
+    account: '12056258282',
+    password: 'hm#qd@23!',
     agree: true
 })
 // 数据对象对应的规则数据对象
@@ -40,10 +40,11 @@ const rules = {
 
 const doLogin = () => {
     form.value.validate(async (valid) => {
+        console.log(valid)
         // valid: 所有表单通过校验才为true
         if(valid){
             // 登录总验证
-            const res = await getLoginAPI(userInfo.value);
+            useUserStore().getUserInfo(user.value)
             ElMessage({type: 'success',message: "登录成功！"})
             router.replace({path:'/'})
         }
@@ -73,15 +74,15 @@ const doLogin = () => {
                 </nav>
                 <div class="account-box">
                     <div class="form">
-                        <el-form ref="form" :model="userInfo" :rules="rules"  label-position="right" label-width="60px" status-icon>
+                        <el-form ref="form" :model="user" :rules="rules"  label-position="right" label-width="60px" status-icon>
                             <el-form-item label="账户" prop="account">
-                                <el-input v-model="userInfo.account"></el-input>
+                                <el-input v-model="user.account"></el-input>
                             </el-form-item>
                             <el-form-item label="密码" prop="password">
-                                <el-input v-model="userInfo.password"></el-input>
+                                <el-input v-model="user.password"></el-input>
                             </el-form-item>
                             <el-form-item label-width="22px" prop="agree">
-                                <el-checkbox v-model="userInfo.agree" size="large">
+                                <el-checkbox v-model="user.agree" size="large">
                                     我已同意隐私条款和服务条款
                                 </el-checkbox>
                             </el-form-item>

@@ -20,6 +20,7 @@
 
 4、引入了element-Plus的ElMessage,结果不知哪里出错没有显示
   - 解决办法：在按需引入模式下ElMessage的样式要自己引入
+    - 上面的解决办法是错误的，现在按需自动导入已不用手动引入样式了
   - src\views\Login\index.vue
 
 

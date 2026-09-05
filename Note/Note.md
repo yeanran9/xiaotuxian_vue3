@@ -120,3 +120,19 @@
         - 校验完成后的回调函数。必须调用。不调用则一直处于校验中状态
     - 统一校验：ref绑定表单元素X，X.value.validate((valid)=>{……})实现
       - valid:所有表单都通过校验  才为true
+  
+  26、token
+    - 在ai里，token指的是文本处理的最小单元
+    - 在写代码、登录系统或调试接口，Token指临时的数字通行证——时效性：一般2小时
+    - 在Web3或投资虚拟币上，Token指链上的可流通数字资产
+
+  28、element-Plus自动按需导入
+    - 如图 ![alt text](image-6.png)
+    - 其中分两种
+      - Components: 在你的template中有使用ele-Plus的组件看到会自动引入
+      - AutoImport: 在你的Script看到有使用element-Plus中的组件就自动引入
+
+  27、pinia-plugin-persistedstate 是一个由社区开发者维护的第三方插件
+    - 自动把 Pinia 里的数据存到浏览器的 localStorage（本地存储）里。
+    - `https://prazdevs.github.io/pinia-plugin-persistedstate/zh/guide/`
+    - 现已不维护，可能失效
