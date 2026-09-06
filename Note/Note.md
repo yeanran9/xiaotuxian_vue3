@@ -136,3 +136,8 @@
     - 自动把 Pinia 里的数据存到浏览器的 localStorage（本地存储）里。
     - `https://prazdevs.github.io/pinia-plugin-persistedstate/zh/guide/`
     - 现已不维护，可能失效
+
+  28、el-popconfirm
+    - 一个确认的对话框
+    - 作用：用于在用户执行某个操作（如删除）前，弹出一个轻量的气泡确认框来二次确认，以防止误操作
+    - src\views\Layout\components\LayoutNav.vue

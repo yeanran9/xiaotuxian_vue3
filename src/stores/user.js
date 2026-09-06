@@ -12,10 +12,15 @@ export const useUserStore = defineStore('user',() => {
         userInfo.value = res.data.result;
         // console.log(userInfo.value)
     }
+    // 清空userInfo数据
+    const clearUserInfo = () => {
+        userInfo.value = {}
+    }
     // 3、以对象的格式吧state和action返回
     return {
         userInfo,
-        getUserInfo
+        getUserInfo,
+        clearUserInfo
     }
 },
 {

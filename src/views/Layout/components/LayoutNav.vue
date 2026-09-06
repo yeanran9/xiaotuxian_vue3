@@ -1,8 +1,16 @@
 <script setup>
-import router from '@/router';
 import { useUserStore } from '@/stores/user';
+import { useRouter } from 'vue-router';
 // 获取登录用户
 const user = useUserStore();
+const router = useRouter();
+
+const confirm = () => {
+  // 删除已登录用户数据
+  user.clearUserInfo();
+  //跳转到登录页
+  router.push('/login');
+}
 </script>
 
 <template>
@@ -13,7 +21,7 @@ const user = useUserStore();
           <li>
             <a href="javascript:;"><i class="iconfont icon-user"></i>{{ user.userInfo.account }}</a></li>
           <li>
-            <el-popconfirm title="确认退出吗" confirm-button-text="确认" cancel-button-text="取消">
+            <el-popconfirm title="确认退出吗" confirm-button-text="确认" cancel-button-text="取消" @confirm="confirm">
               <template #reference>
                 <a href="javascript:;">退出登录</a>
               </template>
