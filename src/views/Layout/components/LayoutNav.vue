@@ -1,14 +1,17 @@
 <script setup>
 import router from '@/router';
+import { useUserStore } from '@/stores/user';
+// 获取登录用户
+const user = useUserStore();
 </script>
 
 <template>
   <nav class="app-topnav">
     <div class="containner">
       <ul>
-        <template v-if="false">
+        <template v-if="user.userInfo.token">
           <li>
-            <a href="javascript:;"><i class="iconfont icon-user"></i>叶文辉</a></li>
+            <a href="javascript:;"><i class="iconfont icon-user"></i>{{ user.userInfo.account }}</a></li>
           <li>
             <el-popconfirm title="确认退出吗" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
