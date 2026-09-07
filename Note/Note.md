@@ -144,3 +144,14 @@
   
   29、上下文
     - 上下文（Context），就是程序在运行到某一时刻时，它“脑子里记得”的所有背景信息。
+
+  30、el-input-number 
+    - 是 Element Plus 中处理数字输入的核心组件
+    - 在后台管理、电商、配置面板等场景中非常常用（只能输入数字）
+
+  31、数组.find(callback(element[, index[, array]])[, thisArg])
+    - callback回调函数，element当前遍历元素，index当前索引，array数组本身，thisArg：执行回调时绑定给 this 的值
+    - element必写，[,index]可写可不写
+      - [,index[,array]]必须先写完index，才能写array
+
+  

@@ -30,3 +30,7 @@
   - 解析：TypeError：无法读取未定义的属性（读取‘push’）
     - userRouter调用了inject函数创建Router，inject是在setup或生命周期钩子才有。而Js文件里没有setup或
     - router通过 createRouter() 创建好的单例对象（包含了所有的路由配置、历史模式等）。
+
+6、const item = 数组.find((item) => {item.id = goods.id})中item.id === goods.id明明是true，但是返回值却是undefined
+  - 原因：加了{}，表示函数体，要加return
+  - src\stores\cart.js

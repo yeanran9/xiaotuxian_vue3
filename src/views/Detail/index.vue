@@ -3,6 +3,8 @@ import { getDetailAPI } from '@/apis/detail';
 import DetailHot from './components/DetailHot.vue';
 import { useRoute } from 'vue-router';
 import { ref,onMounted } from "vue";
+import { ElMessage } from 'element-plus';
+import { useCartStore } from '@/stores/cart.js';
 
 const route = useRoute();
 const goods = ref({});
@@ -14,9 +16,38 @@ const getDetail = async (id) => {
 
 onMounted(() => getDetail(route.params.id))
 
-// sku规格被操作时
+// sku规格被操作时(skuId是每个规格的唯一id)
+let skuObj = {}
 function skuChange(sku){
-    console.log(sku)
+    // console.log(sku)
+    skuObj = sku
+}
+
+// 商品数量
+let count = ref(1);
+const changeCount = (value) => {
+    console.log(value)
+}
+
+// 添加购物车
+const cartStore = useCartStore();
+const addCart = () => {
+    // 选好了规格
+    if(skuObj.skuId){
+        cartStore.addCart({
+            id: goods.value.id,
+            name: goods.value.name,
+            picture: goods.value.mainPictures[0],
+            price: goods.value.price,
+            count: count.value,
+            skuId: skuObj.skuId,
+            attrsText: skuObj.specsText,
+            selected: true
+        })
+    }else {
+        // 规格未选择全，提示用户
+        ElMessage({type: 'warning',message: "请选择规格！"})
+    }
 }
 </script>
 
@@ -92,12 +123,12 @@ function skuChange(sku){
                                 </dl>
                             </div>
                             <!-- sku组件 -->
-                             <XtxSku :goods="goods" @change="skuChange"></XtxSku>
+                            <XtxSku :goods="goods" @change="skuChange"></XtxSku>
                             <!-- 数据组件 -->
-
+                            <el-input-number :min="1" :max="99" v-model="count" @change="changeCount"></el-input-number>
                             <!-- 按钮组件 -->
                              <div>
-                                <el-button size="large" class="btn">加入购物车</el-button>
+                                <el-button size="large" class="btn" @click="addCart">加入购物车</el-button>
                              </div>
                         </div>
                     </div>
