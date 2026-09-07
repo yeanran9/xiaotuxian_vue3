@@ -3,6 +3,7 @@ import GoodsItem from '../Home/components/GoodsItem.vue';
 import { getCategory } from './composables/useCategory.js';
 import { getBanner } from './composables/useBanner.js';
 
+// 基于逻辑拆分业务代码，好处有利于维护，易读
 const {categoryDetails} = getCategory()
 // 轮播图
 const {bannerList} = getBanner()
