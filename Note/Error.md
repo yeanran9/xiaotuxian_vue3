@@ -24,4 +24,9 @@
   - src\views\Login\index.vue
 
 
-5、无
+5、TypeError: Cannot read properties of undefined (reading 'push')
+  - 如图 ![alt text](image-7.png)
+  - src\utils\http.js
+  - 解析：TypeError：无法读取未定义的属性（读取‘push’）
+    - userRouter调用了inject函数创建Router，inject是在setup或生命周期钩子才有。而Js文件里没有setup或
+    - router通过 createRouter() 创建好的单例对象（包含了所有的路由配置、历史模式等）。
