@@ -34,3 +34,6 @@
 6、const item = 数组.find((item) => {item.id = goods.id})中item.id === goods.id明明是true，但是返回值却是undefined
   - 原因：加了{}，表示函数体，要加return
   - src\stores\cart.js
+
+7、 v-for="item in []" 里的 item.id 不会报错
+  - 在底层渲染函数（render）中，循环体内的代码根本不会进入迭代（相当于 for 循环的 i < 0 条件为假，直接跳过）。
