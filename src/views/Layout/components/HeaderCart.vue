@@ -22,7 +22,7 @@ const cartStore = useCartStore();
                             <p class="count">{{ item.count }}</p>
                         </div>
                     </RouterLink>
-                    <i class="iconfont icon-close-new" @click=""></i>
+                    <i class="iconfont icon-close-new" @click="cartStore.delCart(item.skuId)"></i>
                 </div>
             </div>
 
