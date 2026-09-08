@@ -6,7 +6,7 @@ const cartStore = useCartStore();
 <template>
     <div class="cart">
         <a href="javascript:;" class="curr">
-            <i class="iconfont icon-cart"><em></em></i>
+            <i class="iconfont icon-cart"><em>{{ cartStore.cartList.length }}</em></i>
         </a>
         <div class="layer">
             <div class="list">
@@ -28,8 +28,8 @@ const cartStore = useCartStore();
 
             <div class="foot">
                 <div class="total">
-                    <p>共{{ }}件商品</p>
-                    <p>&yen;{{ }}</p>
+                    <p>共{{ cartStore.allAcount }}件商品</p>
+                    <p>&yen;{{ cartStore.allPrice.toFixed(2) }}</p>
                 </div>
                 <el-button size="large" type="primary">去购物车结算</el-button>
             </div>
