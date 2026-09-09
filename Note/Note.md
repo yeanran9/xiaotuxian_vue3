@@ -153,5 +153,9 @@
     - callback回调函数，element当前遍历元素，index当前索引，array数组本身，thisArg：执行回调时绑定给 this 的值
     - element必写，[,index]可写可不写
       - [,index[,array]]必须先写完index，才能写array
+  
+  32、el-empty
+    - 是 Element Plus 中的一个组件，用于在数据为空、无搜索结果或错误状态时，展示一个优雅的占位提示
+    - description 属性自定义描述文字
 
   

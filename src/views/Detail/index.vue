@@ -25,9 +25,6 @@ function skuChange(sku){
 
 // 商品数量
 let count = ref(1);
-const changeCount = (value) => {
-    console.log(value)
-}
 
 // 添加购物车
 const cartStore = useCartStore();
@@ -125,7 +122,7 @@ const addCart = () => {
                             <!-- sku组件 -->
                             <XtxSku :goods="goods" @change="skuChange"></XtxSku>
                             <!-- 数据组件 -->
-                            <el-input-number :min="1" :max="99" v-model="count" @change="changeCount"></el-input-number>
+                            <el-input-number :min="1" v-model="count"></el-input-number>
                             <!-- 按钮组件 -->
                              <div>
                                 <el-button size="large" class="btn" @click="addCart">加入购物车</el-button>
