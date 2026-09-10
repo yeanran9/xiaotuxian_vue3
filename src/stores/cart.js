@@ -2,23 +2,44 @@
 
 import { defineStore } from "pinia";
 import { ref,computed } from "vue";
+import { useUserStore } from "./user";
+import { insertCartAPI,getNewCartListAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore("cart",() => {
-    // 1. 定义state - cartList
+    // 定义state  
+    // 1、购物车里的一组商品cartList
     const cartList = ref([]);
-    // 2. 定义action - addCart
-    const addCart = (goods) => {
+    // 11、引入用户数据
+    const userStore = useUserStore();
+    // 15、获取已登录用户的最新的购物车列表
+    const newCartList = async () => {
+        const res = await getNewCartListAPI()
+        cartList.value = res.data.result;
+    }
+
+    //定义action
+    //2、将商品加入购物车addCart
+    const addCart = async (goods) => {
         // 添加购物车操作
-        // 已添加过 - count + 1
-        // 没有添加过 - 直接push
-        // 思路：通过匹配传递过来的商品对象中的skuId能不能在cartList中找到，找到了就是添加过
-        //skuId是每个不同规格唯一的id,所以只用笔记skuId
-        const item = cartList.value.find((item) => item.skuId === goods.skuId)
-        // console.log(item)
-        if(item) {
-            item.count = item.count + goods.count;
-        }else {
-            cartList.value.push(goods);
+        if(isLogin){
+            // 14、思路：
+            // 若已登录则提交要加入购物车的商品skuId和count
+            const {skuId,count} = goods
+            // 登录之后的加入购车逻辑
+            await insertCartAPI({skuId,count});
+            newCartList();
+        }else{
+            // 已添加过 - count + goods.count
+            // 没有添加过 - 直接push
+            // 思路：通过匹配传递过来的商品对象中的skuId能不能在cartList中找到，找到了就是添加过
+            //skuId是每个不同规格唯一的id,所以只用比较skuId
+            const item = cartList.value.find((item) => item.skuId === goods.skuId)
+            // console.log(item)
+            if(item) {
+                item.count = item.count + goods.count;
+            }else {
+                cartList.value.push(goods);
+            }
         }
     }
     //3、删除购物车
@@ -70,6 +91,8 @@ export const useCartStore = defineStore("cart",() => {
             return accumulator
         },0)
     })
+    // 13、确认用户数据中的token状态
+    const isLogin = computed(() => userStore.userInfo.token);
 
     return {
         cartList,

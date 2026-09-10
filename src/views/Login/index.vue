@@ -40,7 +40,7 @@ const rules = {
 
 const doLogin = () => {
     form.value.validate(async (valid) => {
-        console.log(valid)
+        // console.log(valid)
         // valid: 所有表单通过校验才为true
         if(valid){
             // 登录总验证
