@@ -16,7 +16,7 @@ const cartStore = useCartStore();
                     <thead>
                         <tr>
                             <th width="120">
-                                <el-checkbox></el-checkbox>
+                                <el-checkbox :model-value="cartStore.isAll" @change="cartStore.allCheck"></el-checkbox>
                             </th>
                             <th width="400">商品信息</th>
                             <th width="220">单价</th>
@@ -75,8 +75,8 @@ const cartStore = useCartStore();
             <!-- 操作栏 -->
             <div class="action">
                 <div class="batch">
-                    共 10 件商品，已选择 2 件，商品合计：
-                    <span class="red">&yen;200.00</span>
+                    共 {{ cartStore.allAcount }} 件商品，已选择 {{ cartStore.selectedCount }} 件，商品合计：
+                    <span class="red">&yen;{{ cartStore.selectedPrice }}</span>
                 </div>
                 <div class="total">
                     <el-button size="large" type="primary">下单结算</el-button>
