@@ -1,8 +1,10 @@
 <script setup>
 import { RouterLink } from 'vue-router';
 import { useCartStore } from '@/stores/cart';
+import { ref } from "vue";
 
 const cartStore = useCartStore();
+
 </script>
 
 <template>
@@ -27,7 +29,7 @@ const cartStore = useCartStore();
                     <tbody>
                         <tr v-for="item in cartStore.cartList" :key="item.skuId">
                             <td>
-                                <el-checkbox></el-checkbox>
+                                <el-checkbox :model-value="item.selected" @change="(selected) => cartStore.singleCheck(item.skuId,selected)"></el-checkbox>
                             </td>
                             <td>
                                 <div class="goods">
@@ -58,7 +60,7 @@ const cartStore = useCartStore();
                                 </p>
                             </td>
                         </tr>
-                        <tr c-if="cartStore.cartList.lenght === 0">
+                        <tr v-if="cartStore.cartList.lenght === 0">
                             <td colspan="6">
                                 <div class="cart-none">
                                     <el-empty description="购物车列表为空">
