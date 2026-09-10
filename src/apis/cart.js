@@ -18,3 +18,14 @@ export const getNewCartListAPI = () => {
         url: '/member/cart',
     })
 }
+
+// 删除购物车
+export const delCartAPI = (skuId) => {
+    return httpInstance({
+        url: '/member/cart',
+        method: 'DELETE',
+        data: {
+            ids:skuId
+        }
+    })
+}

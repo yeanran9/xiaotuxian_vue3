@@ -1,9 +1,8 @@
 // 封装购物车模块
-
 import { defineStore } from "pinia";
 import { ref,computed } from "vue";
 import { useUserStore } from "./user";
-import { insertCartAPI,getNewCartListAPI } from "@/apis/cart";
+import { insertCartAPI,getNewCartListAPI,delCartAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore("cart",() => {
     // 定义state  
@@ -21,7 +20,7 @@ export const useCartStore = defineStore("cart",() => {
     //2、将商品加入购物车addCart
     const addCart = async (goods) => {
         // 添加购物车操作
-        if(isLogin){
+        if(isLogin.value){
             // 14、思路：
             // 若已登录则提交要加入购物车的商品skuId和count
             const {skuId,count} = goods
@@ -43,9 +42,15 @@ export const useCartStore = defineStore("cart",() => {
         }
     }
     //3、删除购物车
-    const delCart = (skuId) => {
-        const index = cartList.value.findIndex((item) => skuId === item.skuId)
-        cartList.value.splice(index, 1)
+    const delCart = async (skuId) => {
+        if(isLogin.value){
+            //16、 调用接口实现接口购物车中的删除功能
+            await delCartAPI([skuId])
+            newCartList()
+        }else{
+            const index = cartList.value.findIndex((item) => skuId === item.skuId)
+            cartList.value.splice(index, 1)
+        }
     }
     //6、单选功能实现
     const singleCheck = (skuId,selected) => {
