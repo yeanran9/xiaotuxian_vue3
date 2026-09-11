@@ -29,3 +29,12 @@ export const delCartAPI = (skuId) => {
         }
     })
 }
+
+// 合并购物车
+export const mergeCartAPI = (localCartList) => {
+    return httpInstance({
+        url: '/member/cart/merge',
+        method: 'POST',
+        data: localCartList
+    })
+}

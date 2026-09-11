@@ -2,7 +2,7 @@
 import { defineStore } from "pinia";
 import { ref,computed } from "vue";
 import { useUserStore } from "./user";
-import { insertCartAPI,getNewCartListAPI,delCartAPI } from "@/apis/cart";
+import { insertCartAPI,getNewCartListAPI,delCartAPI,mergeCartAPI } from "@/apis/cart";
 
 export const useCartStore = defineStore("cart",() => {
     // 定义state  
@@ -68,10 +68,20 @@ export const useCartStore = defineStore("cart",() => {
     const clearCart = () => {
         cartList.value = [];
     }
+    // 17、合并购物车
+    const mergeCart = async () => {
+        const mergeData =  cartList.value.reduce((accumulator,acc) =>{
+            accumulator = [...accumulator,...[{skuId:acc.skuId,selected: acc.selected,count: acc.count}]]
+            return accumulator;
+        },[])
+        console.log(mergeData)
+        await mergeCartAPI(mergeData)
+        newCartList();
+    }
 
     //计算属性
     //4、统计购物车里的商品数量
-    const allAcount = computed(() => {
+    const allCount = computed(() => {
         return cartList.value.reduce((accumulator,currentValue) => accumulator += currentValue.count,0)
     })
     // 5、统计购物车内所有商品总金额
@@ -111,7 +121,8 @@ export const useCartStore = defineStore("cart",() => {
         singleCheck,
         allCheck,
         clearCart,
-        allAcount,
+        mergeCart,
+        allCount,
         allPrice,
         selectedCount,
         selectedPrice

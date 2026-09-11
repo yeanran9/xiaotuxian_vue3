@@ -75,7 +75,7 @@ const cartStore = useCartStore();
             <!-- 操作栏 -->
             <div class="action">
                 <div class="batch">
-                    共 {{ cartStore.allAcount }} 件商品，已选择 {{ cartStore.selectedCount }} 件，商品合计：
+                    共 {{ cartStore.allCount }} 件商品，已选择 {{ cartStore.selectedCount }} 件，商品合计：
                     <span class="red">&yen;{{ cartStore.selectedPrice }}</span>
                 </div>
                 <div class="total">

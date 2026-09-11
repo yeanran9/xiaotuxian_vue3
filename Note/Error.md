@@ -37,3 +37,9 @@
 
 7、 v-for="item in []" 里的 item.id 不会报错
   - 在底层渲染函数（render）中，循环体内的代码根本不会进入迭代（相当于 for 循环的 i < 0 条件为假，直接跳过）。
+
+8、AxiosError: Request failed with status code 400
+  - 如图 ![alt text](image-8.png) 
+  - AxiosError：请求失败，状态码400
+  - 原因:接口的参数删了，忘添加了
+  - src\apis\cart.js

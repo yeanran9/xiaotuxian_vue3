@@ -16,6 +16,9 @@ export const useUserStore = defineStore('user',() => {
         const res =await getLoginAPI({account,password})
         userInfo.value = res.data.result;
         // console.log(userInfo.value)
+
+        // 合并购物车
+        cartStore.mergeCart();
     }
     // 清空userInfo数据
     const clearUserInfo = () => {
