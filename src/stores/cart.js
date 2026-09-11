@@ -64,6 +64,10 @@ export const useCartStore = defineStore("cart",() => {
             currentValue.selected = selected;
         })
     }
+    // 16、清空购物车
+    const clearCart = () => {
+        cartList.value = [];
+    }
 
     //计算属性
     //4、统计购物车里的商品数量
@@ -106,6 +110,7 @@ export const useCartStore = defineStore("cart",() => {
         delCart,
         singleCheck,
         allCheck,
+        clearCart,
         allAcount,
         allPrice,
         selectedCount,
