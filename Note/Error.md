@@ -43,3 +43,16 @@
   - AxiosError：请求失败，状态码400
   - 原因:接口的参数删了，忘添加了
   - src\apis\cart.js
+
+9、lighten() is deprecated
+  - 如图 ![alt text](image-10.png)
+  - lighten方法过时了
+  - 解决：
+   - 先换成color.scale($color, $lightness: 50%)/color.adjust($color, $lightness: 50%)
+   - 然后在该文件的样式最顶上加上@use "sass:color"; 或者 在vite.config.js文件中的scss的additionalData中加入`@use "sass:color" as color;`
+
+10、Undefined variable.
+  - 如图 ![alt text](image-9.png)
+  - 解析：为定义变量
+  - 原因：xtxColor 写成了 xTxColor
+  - src\views\CheckOut\index.vue
