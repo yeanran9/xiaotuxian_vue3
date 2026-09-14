@@ -75,8 +75,14 @@
   - src\apis\pay.js
   - 原因：没写return
 
-15、在支付宝沙箱支付成功后跳转回自己的指定的前端页面时，显示无法访问此网址
+14、在支付宝沙箱支付成功后跳转回自己的指定的前端页面时，显示无法访问此网址
   - 如图 ![alt text](image-15.png)
   - ![alt text](image-16.png)
   - 原因：支付宝沙箱的回调地址（通常是后端配置的 return_url）可能写死了 http://127.0.0.1:5173，而你本地启动的前端通常是 http://localhost:5173，当跳转时浏览器或 Vite 的 Host 检查机制会拒绝 127.0.0.1 的访问
+
+15、TypeError: Cannot read properties of undefined (reading 'limit')
+  - 如图 ![alt text](image-17.png)
+  - 解析：TypeError：无法读取未定义的属性（读取‘limit’）
+  - 因为在apis的user.js的获取喜欢的数据的接口用的是解构赋值，若调用时不传参数，则传过去的是undefined，解析时undefined.limit就会报错
+  - src\apis\user.js
 
