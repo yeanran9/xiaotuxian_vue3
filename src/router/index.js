@@ -8,6 +8,7 @@ import subCategory from "@/views/subCategory/index.vue"
 import Detail from "@/views/Detail/index.vue"
 import CartList from "@/views/CartList/index.vue"
 import CheckOut from "@/views/CheckOut/index.vue"
+import Pay from "@/views/Pay/index.vue"
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -46,6 +47,11 @@ const router = createRouter({
           path: 'checkout',
           name: 'checkout',
           component: CheckOut
+        },
+        {
+          path: 'pay',
+          name: 'pay',
+          component: Pay
         }
       ]
     },

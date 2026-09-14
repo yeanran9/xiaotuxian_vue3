@@ -13,7 +13,8 @@ export const useCartStore = defineStore("cart",() => {
     // 15、获取已登录用户的最新的购物车列表
     const newCartList = async () => {
         const res = await getNewCartListAPI()
-        cartList.value = res.data.result;
+        // console.log(res)
+        cartList.value = res.data.result
     }
 
     //定义action
@@ -24,6 +25,7 @@ export const useCartStore = defineStore("cart",() => {
             // 14、思路：
             // 若已登录则提交要加入购物车的商品skuId和count
             const {skuId,count} = goods
+            // console.log(skuId,count)
             // 登录之后的加入购车逻辑
             await insertCartAPI({skuId,count});
             newCartList();
@@ -122,6 +124,7 @@ export const useCartStore = defineStore("cart",() => {
         allCheck,
         clearCart,
         mergeCart,
+        newCartList,
         allCount,
         allPrice,
         selectedCount,

@@ -1,15 +1,21 @@
 <script setup>
-import { getCheckoutInfoAPI } from '@/apis/checkout';
+import { getCheckoutInfoAPI,createOrderAPI } from '@/apis/checkout';
 import { ref,onMounted } from "vue";
+import { useRouter } from 'vue-router';
+import { useCartStore } from '@/stores/cart';
+
+const cartStore = useCartStore();
+const router = useRouter();
 
 const checkInfo = ref({})  // 订单对象
 const curAddress = ref({})  // 地址对象
 const getCheckoutInfo = async () => {
   const res = await getCheckoutInfoAPI();
   checkInfo.value = res.data.result;
+  // console.log(checkInfo.value)
   // 适配默认地址
   // 从地址列表中筛选出isDefault = 0哪一项
-  const item = checkInfo.value.userAddresses.find((item) => item.isDefault === 1)
+  const item = checkInfo.value.userAddresses.find((item) => item.isDefault === 0)
   curAddress.value = item;
 }
 
@@ -28,6 +34,29 @@ const confirm = () => {
   showDialog.value = false;
 }
 
+const createOrder = async () => {
+    const res = await createOrderAPI({
+      deliveryTimeType: 1,
+      payType: 1,
+      payChannel: 1,
+      buyerMessage: '',
+      goods: checkInfo.value.goods.map((item) => {
+        return {skuId: item.skuId,count: item.count}
+      }),
+      addressId: curAddress.value.id 
+    })
+    console.log(res)
+    const orderId = res.data.result.id;
+    router.push({
+      path: 'pay',
+      query: {
+        id: orderId
+      }
+    })
+    // 更新购物车
+    cartStore.newCartList();
+  
+}
 </script>
 
 <template>
@@ -122,7 +151,7 @@ const confirm = () => {
                 </div>
                 <!-- 提交订单 -->
                 <div class="submit">
-                    <el-button type="primary" size="large">提交订单</el-button>
+                    <el-button type="primary" size="large" @click="createOrder">提交订单</el-button>
                 </div>
             </div>
         </div>

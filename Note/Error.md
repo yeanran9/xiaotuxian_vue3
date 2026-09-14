@@ -65,3 +65,8 @@
   - 原因：Vite 的 Vue 插件在编译你的 .vue 文件时.vue 文件时抛出的核心错误。它表明 Vue 编译器在尝试将你的模板转换成渲染函数时，遇到了一个它无法理解的节点结构。这500是vite服务器返回的，在开发环境下，Vite 的职责是实时编译你的源代码（如 .vue 文件），然后将编译好的 JavaScript 代码返回给浏览器。当你的代码中存在语法错误或编译无法处理的写法时，@vitejs/plugin-vue 插件在编译过程中会抛出异常。Vite 开发服务器捕获到这个异常后，无法生成有效的 JavaScript 代码。由于它无法完成对浏览器请求的正常响应，便只能返回一个 HTTP 500 状态码。
   - src\views\CheckOut\index.vue 在这个文件中我把el-dialog的具名插槽放进了一个div里，所以导致编译错误返回500
 
+12、Failed to resolve component: P
+  - 如图 ![alt text](image-13.png)
+  - 解析：无法解析组件：P
+  - src\views\Pay\index.vue 在该组件中误将p标签写成P
+
