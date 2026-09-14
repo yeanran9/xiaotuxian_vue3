@@ -14,6 +14,12 @@ const getOrder = async () => {
 
 onMounted(() => getOrder())
 
+// 支付携带参数
+const baseURL = 'http://pcapi-xiaotuxian-front-devtest.itheima.net/'
+const backURL = 'http://127.0.0.1:5173/paycallback'
+const redirectUrl = encodeURIComponent(backURL)
+const payUrl = `${baseURL}pay/aliPay?orderId=${route.query.id}&redirect=${redirectUrl}`
+
 </script>
 
 <template>
@@ -37,7 +43,7 @@ onMounted(() => getOrder())
                 <div class="item">
                     <p>支付平台</p>
                     <a href="javascript:;" class="btn wx"></a>
-                    <a href="javascript:;" class="btn alipay"></a>
+                    <a :href="payUrl" class="btn alipay"></a>
                 </div>
                 <div class="item">
                     <p>支付方式</p>
