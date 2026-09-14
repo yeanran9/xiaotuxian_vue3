@@ -75,3 +75,8 @@
   - src\apis\pay.js
   - 原因：没写return
 
+15、在支付宝沙箱支付成功后跳转回自己的指定的前端页面时，显示无法访问此网址
+  - 如图 ![alt text](image-15.png)
+  - ![alt text](image-16.png)
+  - 原因：支付宝沙箱的回调地址（通常是后端配置的 return_url）可能写死了 http://127.0.0.1:5173，而你本地启动的前端通常是 http://localhost:5173，当跳转时浏览器或 Vite 的 Host 检查机制会拒绝 127.0.0.1 的访问
+
