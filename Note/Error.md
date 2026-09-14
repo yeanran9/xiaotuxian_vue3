@@ -70,3 +70,8 @@
   - 解析：无法解析组件：P
   - src\views\Pay\index.vue 在该组件中误将p标签写成P
 
+13、检查的网络里的预览可看到返回了数据，结果控制台打印出来确实undefined
+  - 如图 ![alt text](image-14.png)
+  - src\apis\pay.js
+  - 原因：没写return
+
