@@ -8,7 +8,7 @@ import router from "@/router";
 // 创建axios实例
 const httpInstance = axios.create({
     baseURL:'/api',
-    timeout: 5000
+    timeout: 8000
 })
 
 // 添加请求拦截器

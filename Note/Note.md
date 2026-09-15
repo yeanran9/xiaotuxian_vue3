@@ -163,10 +163,12 @@
     - model-value是确定是否为选中状态，value是与那个值相互绑定
     - 事件：@change
 
-  35、dayjs
+  34、dayjs
     - Day.js 是一个处理日期和时间的 JavaScript 轻量库
     - 过程：安装库 > 引入 > 使用
     - 工作中常用dayjs() 或 dayjs().format('YYYY-MM-DD HH:mm:ss')
     - src\composables\useCountDown.js
+
+  35、el-pagination 是 Element Plus 里用来做分页的组件
 
   
