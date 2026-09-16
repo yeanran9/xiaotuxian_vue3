@@ -14,6 +14,8 @@ const tabTypes = [
 
 // 获取订单列表
 const orderList = ref([])
+// 数据总条数
+const total = ref(0);
 const params = ref({
   orderState: 0,
   page: 1,
@@ -24,6 +26,7 @@ const getUserOrder = async () => {
   const res = await getUserOrderAPI(params.value);
   // console.log(res)
   orderList.value = res.data.result.items
+  total.value = res.data.result.counts
 }
 
 onMounted(() => getUserOrder())
@@ -33,7 +36,20 @@ const typeNum = {all: 0,unpay: 1,deliver: 2,receive: 3,comment: 4,complete: 5,ca
 const tabChange = (type) => {
   // console.log(typeNum[type])
   params.value.orderState = typeNum[type];
+  params.value.page = 1;
   getUserOrder()
+}
+// 分页逻辑实现
+const pageChange = (page) => {
+  params.value.page = page
+  getUserOrder()
+}
+
+// 订单状态显示适配
+const fomartPayState = (payState) => {
+  const key = Object.keys(typeNum).find((key) => typeNum[key] === payState)
+  const item = tabTypes.find((item) => item.name === key)
+  return item.label
 }
 </script>
 
@@ -80,7 +96,7 @@ const tabChange = (type) => {
                 </ul>
               </div>
               <div class="column state">
-                <p>{{ order.orderState }}</p>
+                <p>{{ fomartPayState(order.orderState) }}</p>
                 <p v-if="order.orderState === 3">
                   <a href="javascript:;" class="green">查看物流</a>
                 </p>
@@ -117,7 +133,7 @@ const tabChange = (type) => {
           </div>
           <!-- 分页 -->
           <div class="pagination-container">
-            <el-pagination background layout="prev, pager, next" />
+            <el-pagination background :total="total" v-model:page-size="params.pageSize" v-model:current-page="params.page" @change="pageChange" layout="prev, pager, next" />
           </div>
         </div>
       </div>

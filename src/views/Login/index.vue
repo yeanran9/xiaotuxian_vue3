@@ -8,7 +8,7 @@ import { useUserStore } from "@/stores/user"
 const form = ref();
 //表单数据对象
 const user = ref({
-    account: '12056258282',
+    account: '12056258289',
     password: 'hm#qd@23!',
     agree: true
 })
