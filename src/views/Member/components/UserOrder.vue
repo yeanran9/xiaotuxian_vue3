@@ -1,5 +1,5 @@
 <script setup>
-import { getUserOrder } from '@/apis/order';
+import { getUserOrderAPI } from '@/apis/order';
 import { ref,onMounted } from "vue";
 // tab列表
 const tabTypes = [
@@ -20,20 +20,28 @@ const params = ref({
   pageSize: 3
 })
 
-const userOrder = async () => {
-  const res = await getUserOrder(params.value);
-  console.log(res)
+const getUserOrder = async () => {
+  const res = await getUserOrderAPI(params.value);
+  // console.log(res)
   orderList.value = res.data.result.items
 }
 
-onMounted(() => userOrder())
+onMounted(() => getUserOrder())
+
+// tab切换
+const typeNum = {all: 0,unpay: 1,deliver: 2,receive: 3,comment: 4,complete: 5,cancel: 6}
+const tabChange = (type) => {
+  // console.log(typeNum[type])
+  params.value.orderState = typeNum[type];
+  getUserOrder()
+}
 </script>
 
 <template>
   <div class="order-container">
-    <el-tabs>
+    <el-tabs @tab-change="tabChange">
       <!-- tab切换 -->
-      <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
+      <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" :name="item.name"/>
 
       <div class="main-container">
         <div class="holder-container" v-if="orderList.length === 0">

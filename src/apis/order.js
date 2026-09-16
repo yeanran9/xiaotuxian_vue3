@@ -7,7 +7,7 @@ params: {
   pageSize:2
 }
 */
-export const getUserOrder = (params) => {
+export const getUserOrderAPI = (params) => {
   return httpInstance({
     url:'/member/order',
     method:'GET',
