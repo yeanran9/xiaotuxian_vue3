@@ -11,7 +11,7 @@ defineProps({
 
 // 实现鼠标移入交互
 const curIndex= ref(0);
-const enterhandeler = (i) => curIndex.value = i;
+const enterhandeler = (index) => curIndex.value = index;
 
 //target: 以该元素作为范围
 const target = ref();
@@ -57,7 +57,7 @@ const Y = computed(() => {
         </div>
         <!-- 小图列表 -->
         <ul class="small">
-            <li v-for="(img, i) in imageList" :key="i" @mouseenter="enterhandeler(i)" :class="{active: i === curIndex}">
+            <li v-for="(img, index) in imageList" :key="index" @mouseenter="enterhandeler(index)" :class="{active: index === curIndex}">
                 <img :src="img" alt="">
             </li>
         </ul>
